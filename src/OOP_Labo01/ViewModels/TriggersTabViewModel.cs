@@ -1,34 +1,22 @@
-using OOP_Labo01.Commands;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
 namespace OOP_Labo01.ViewModels;
 
 /// <summary>
-/// Вкладка с триггерами: свойства для DataTrigger и счётчик для демонстрации EventTrigger/анимации.
+/// Вкладка с триггерами: флаги и счётчик для демонстрации в XAML-стилях.
 /// </summary>
-public sealed class TriggersTabViewModel : ViewModelBase
+public partial class TriggersTabViewModel : ObservableObject
 {
+    [ObservableProperty]
     private bool _isAlert;
+
+    [ObservableProperty]
     private int _clickCount;
 
-    public TriggersTabViewModel()
-    {
-        ToggleAlertCommand = new RelayCommand(() => IsAlert = !IsAlert);
-        IncrementCommand = new RelayCommand(() => ClickCount++);
-    }
+    [RelayCommand]
+    private void ToggleAlert() => IsAlert = !IsAlert;
 
-    /// <summary>Флаг для DataTrigger (например, «тревожный» стиль).</summary>
-    public bool IsAlert
-    {
-        get => _isAlert;
-        set => SetProperty(ref _isAlert, value);
-    }
-
-    public int ClickCount
-    {
-        get => _clickCount;
-        set => SetProperty(ref _clickCount, value);
-    }
-
-    public RelayCommand ToggleAlertCommand { get; }
-    public RelayCommand IncrementCommand { get; }
+    [RelayCommand]
+    private void Increment() => ClickCount++;
 }

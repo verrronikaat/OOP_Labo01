@@ -1,19 +1,12 @@
+using CommunityToolkit.Mvvm.ComponentModel;
+
 namespace OOP_Labo01.ViewModels;
 
 /// <summary>
-/// ViewModel главного окна: заголовок и при необходимости общие настройки.
-/// Содержимое вкладок вынесено в отдельные UserControl + свои ViewModel.
+/// Главное окно: CommunityToolkit.Mvvm генерирует свойство WindowTitle из поля _windowTitle.
 /// </summary>
-public sealed class MainViewModel : ViewModelBase
+public partial class MainViewModel : ObservableObject
 {
-    private string _windowTitle = "ЛР1 — Привязки данных WPF (MVVM, без NuGet)";
-
-    /// <summary>
-    /// Заголовок окна (демонстрация привязки к окну).
-    /// </summary>
-    public string WindowTitle
-    {
-        get => _windowTitle;
-        set => SetProperty(ref _windowTitle, value);
-    }
+    [ObservableProperty]
+    private string _windowTitle = "ЛР1 — Привязки данных WPF (MVVM + CommunityToolkit)";
 }

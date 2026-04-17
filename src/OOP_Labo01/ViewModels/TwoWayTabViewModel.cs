@@ -1,23 +1,15 @@
+using CommunityToolkit.Mvvm.ComponentModel;
+
 namespace OOP_Labo01.ViewModels;
 
 /// <summary>
-/// Вкладка TwoWay: изменения в UI синхронизируются с источником и наоборот.
+/// Вкладка TwoWay: свойства UserName и Volume синхронизируются с элементами управления.
 /// </summary>
-public sealed class TwoWayTabViewModel : ViewModelBase
+public partial class TwoWayTabViewModel : ObservableObject
 {
+    [ObservableProperty]
     private string _userName = "Студент";
+
+    [ObservableProperty]
     private double _volume = 40;
-
-    public string UserName
-    {
-        get => _userName;
-        set => SetProperty(ref _userName, value);
-    }
-
-    /// <summary>Громкость 0..100 для Slider (TwoWay).</summary>
-    public double Volume
-    {
-        get => _volume;
-        set => SetProperty(ref _volume, value);
-    }
 }

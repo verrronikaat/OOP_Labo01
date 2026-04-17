@@ -1,37 +1,25 @@
-using OOP_Labo01.Commands;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
 namespace OOP_Labo01.ViewModels;
 
 /// <summary>
-/// Вкладка OneTime: значение передаётся из источника к цели один раз (при первом отображении/смене контекста).
+/// Вкладка OneTime: одноразовая передача значения из источника к цели.
 /// </summary>
-public sealed class OneTimeTabViewModel : ViewModelBase
+public partial class OneTimeTabViewModel : ObservableObject
 {
+    [ObservableProperty]
     private string _frozenLabel = "Стартовое значение для OneTime";
+
+    [ObservableProperty]
     private string _editableVmField = "Можно менять в VM кнопкой — OneTime-поле не обновится само";
 
-    public OneTimeTabViewModel()
+    /// <summary>
+    /// Команда меняет свойство во ViewModel, чтобы увидеть отличие OneTime от TwoWay.
+    /// </summary>
+    [RelayCommand]
+    private void BumpFrozen()
     {
-        BumpFrozenCommand = new RelayCommand(() =>
-        {
-            FrozenLabel = $"Новое значение из VM ({DateTime.Now:HH:mm:ss})";
-        });
+        FrozenLabel = $"Новое значение из VM ({DateTime.Now:HH:mm:ss})";
     }
-
-    /// <summary>Подпись с привязкой OneTime (не «следует» за дальнейшими изменениями свойства так же, как TwoWay).</summary>
-    public string FrozenLabel
-    {
-        get => _frozenLabel;
-        set => SetProperty(ref _frozenLabel, value);
-    }
-
-    /// <summary>Вспомогательное поле для пояснения в интерфейсе.</summary>
-    public string EditableVmField
-    {
-        get => _editableVmField;
-        set => SetProperty(ref _editableVmField, value);
-    }
-
-    /// <summary>Команда: меняет свойство в VM, чтобы увидеть, что OneTime не обновляет цель повторно.</summary>
-    public RelayCommand BumpFrozenCommand { get; }
 }
